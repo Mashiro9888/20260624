@@ -1,16 +1,37 @@
-```html
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- iOS / Apple 裝置優化 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>森林句式大冒險 - 互動學習網頁</title>
+    
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind 初始化（解決 Safari / iOS 載入問題） -->
+    <script>
+        function initTailwind() {
+            if (typeof tailwind !== "undefined") {
+                tailwind.config = {
+                    content: [],
+                    theme: {
+                        extend: {}
+                    }
+                };
+            }
+        }
+        // 多種方式確保 Tailwind 載入
+        window.addEventListener('load', initTailwind);
+        document.addEventListener('DOMContentLoaded', initTailwind);
+    </script>
+
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: ZCOOL KuaiLe (卡通字) & Noto Sans TC -->
+    
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+    
     <style>
         body {
             font-family: 'Noto Sans TC', sans-serif;
@@ -37,12 +58,17 @@
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-8px); }
         }
-        .transition-transform-layout {
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+        /* iOS Safari 額外優化 */
+        @supports (-webkit-touch-callout: none) {
+            .min-h-screen {
+                min-height: -webkit-fill-available;
+            }
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-yellow-200">
+
 
     <!-- 頂部繽紛導航欄 -->
     <header class="bg-gradient-to-r from-yellow-300 via-amber-300 to-yellow-400 text-yellow-950 py-5 px-4 shadow-lg sticky top-0 z-50">
