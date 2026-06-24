@@ -1,0 +1,996 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>森林句式大冒險 - 互動學習網頁</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: ZCOOL KuaiLe (卡通字) & Noto Sans TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #FFFDF0;
+        }
+        .cartoon-font {
+            font-family: 'ZCOOL KuaiLe', 'Noto Sans TC', sans-serif;
+        }
+        .bubble-tail::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 30px;
+            border-width: 12px 12px 0;
+            border-style: solid;
+            border-color: #ffffff transparent;
+            display: block;
+            width: 0;
+        }
+        .bounce-slow {
+            animation: bounce 3s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .transition-transform-layout {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-yellow-200">
+
+    <!-- 頂部繽紛導航欄 -->
+    <header class="bg-gradient-to-r from-yellow-300 via-amber-300 to-yellow-400 text-yellow-950 py-5 px-4 shadow-lg sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <!-- SVG Bear Icon -->
+                <svg class="w-12 h-12 bounce-slow" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="30" cy="30" r="15" fill="#8B4513"/>
+                    <circle cx="70" cy="30" r="15" fill="#8B4513"/>
+                    <circle cx="30" cy="30" r="8" fill="#FFC0CB"/>
+                    <circle cx="70" cy="30" r="8" fill="#FFC0CB"/>
+                    <circle cx="50" cy="55" r="35" fill="#A0522D"/>
+                    <ellipse cx="50" cy="65" rx="15" ry="10" fill="#FFE4B5"/>
+                    <circle cx="40" cy="48" r="4" fill="#000"/>
+                    <circle cx="60" cy="48" r="4" fill="#000"/>
+                    <path d="M47 62C47 60 53 60 53 62C53 64 47 64 47 62Z" fill="#000"/>
+                    <path d="M45 68C48 70 52 70 55 68" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-extrabold cartoon-font tracking-wider text-amber-900">森林句式大冒險！</h1>
+                    <p class="text-xs font-bold text-amber-800 opacity-95">跟著波波和夥伴們輕鬆學語文 🐾</p>
+                </div>
+            </div>
+            
+            <nav class="flex flex-wrap justify-center gap-2">
+                <button onclick="scrollToSection('basic')" class="bg-white hover:bg-amber-100 text-amber-950 font-black py-2 px-3 rounded-full text-xs md:text-sm transition-all shadow-sm">
+                    💬 四大基本句
+                </button>
+                <button onclick="scrollToSection('special')" class="bg-white hover:bg-amber-100 text-amber-950 font-black py-2 px-3 rounded-full text-xs md:text-sm transition-all shadow-sm">
+                    🐝 把/被字句
+                </button>
+                <button onclick="scrollToSection('complex')" class="bg-white hover:bg-amber-100 text-amber-950 font-black py-2 px-3 rounded-full text-xs md:text-sm transition-all shadow-sm">
+                    🌲 複句遊樂園
+                </button>
+                <button onclick="scrollToSection('quiz-section')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-black py-2 px-4 rounded-full text-xs md:text-sm transition-all shadow-md animate-pulse">
+                    🎮 冒險挑戰賽
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 網頁主體 -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-8 space-y-16">
+
+        <!-- 溫馨引導 Banner -->
+        <section class="bg-gradient-to-br from-amber-100 to-orange-100 rounded-3xl p-6 md:p-8 border-4 border-amber-200 shadow-md flex flex-col md:flex-row items-center gap-6">
+            <!-- Large Bear SVG Illustration -->
+            <div class="w-32 h-32 md:w-40 md:h-40 shrink-0 bg-white rounded-2xl shadow-md p-3 flex items-center justify-center border-2 border-amber-300">
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                    <!-- Ears -->
+                    <circle cx="25" cy="25" r="14" fill="#8B4513"/>
+                    <circle cx="25" cy="25" r="8" fill="#FFA07A"/>
+                    <circle cx="75" cy="25" r="14" fill="#8B4513"/>
+                    <circle cx="75" cy="25" r="8" fill="#FFA07A"/>
+                    <!-- Head -->
+                    <circle cx="50" cy="55" r="38" fill="#A0522D"/>
+                    <!-- Eyes -->
+                    <circle cx="38" cy="48" r="5" fill="#fff"/>
+                    <circle cx="38" cy="48" r="2.5" fill="#000"/>
+                    <circle cx="62" cy="48" r="5" fill="#fff"/>
+                    <circle cx="62" cy="48" r="2.5" fill="#000"/>
+                    <!-- Blush -->
+                    <circle cx="26" cy="58" r="5" fill="#FFB6C1" opacity="0.8"/>
+                    <circle cx="74" cy="58" r="5" fill="#FFB6C1" opacity="0.8"/>
+                    <!-- Snout -->
+                    <ellipse cx="50" cy="65" rx="14" ry="10" fill="#FFE4B5"/>
+                    <ellipse cx="50" cy="61" rx="5" ry="3" fill="#3E2723"/>
+                    <path d="M50 64V69M50 69C48 69 46 67 46 67M50 69C52 69 54 67 54 67" stroke="#3E2723" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="space-y-3">
+                <span class="bg-amber-400 text-amber-950 font-black px-3 py-1 rounded-full text-xs tracking-wider">冒險領隊：小熊波波</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-amber-950 cartoon-font">歡迎來到森林語文課堂！</h2>
+                <p class="text-gray-800 leading-relaxed font-medium">
+                    「哈囉！我是小熊波波。句子就像是我們森林裏的小火車，每一個詞語都是一節小車廂。今天，我和森林裏的夥伴們，要帶大家用最有趣的方式，認識各種神奇的句式！快點跟我們一起出發，收集亮晶晶的『句式徽章』吧！」
+                </p>
+            </div>
+        </section>
+
+
+        <!-- 一、四大基本句式區 -->
+        <section id="basic" class="space-y-8 scroll-mt-24">
+            <div class="text-center space-y-2">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-amber-900 cartoon-font flex items-center justify-center gap-2">
+                    <span>💬</span> 一、四大基本句式
+                </h2>
+                <p class="text-gray-600 font-bold">我們說話時有不同的語氣，這四種是最常見的喔！</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- 1. 陳述句 (小熊波波) -->
+                <div class="bg-blue-50 border-4 border-blue-200 rounded-3xl p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="bg-blue-500 text-white font-extrabold text-xs px-3 py-1 rounded-full">1. 陳述句 (Statement)</span>
+                            <span class="text-sm font-black text-blue-700">【說出一件事】</span>
+                        </div>
+                        
+                        <!-- Mini Illustration -->
+                        <div class="w-24 h-24 mx-auto mb-4 bg-white rounded-full p-2 border-2 border-blue-100 flex items-center justify-center">
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <circle cx="50" cy="50" r="45" fill="#E0F2FE"/>
+                                <circle cx="35" cy="35" r="8" fill="#8B4513"/><circle cx="65" cy="35" r="8" fill="#8B4513"/>
+                                <circle cx="50" cy="55" r="28" fill="#A0522D"/>
+                                <ellipse cx="50" cy="62" rx="10" ry="7" fill="#FFE4B5"/>
+                                <circle cx="43" cy="50" r="3" fill="#000"/><circle cx="57" cy="50" r="3" fill="#000"/>
+                                <circle cx="50" cy="59" r="3" fill="#000"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-xl font-black text-blue-900 text-center mb-3">小熊波波在陳述想法：</h3>
+                        <div class="bg-white p-4 rounded-2xl border border-blue-100 relative bubble-tail shadow-inner mb-6">
+                            <p class="text-lg font-extrabold text-center text-gray-800">「我今天吃了一大罐甜甜的蜂蜜。」</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl p-4 border border-blue-100 text-sm space-y-2 text-gray-700">
+                        <p class="font-bold text-blue-800 flex items-center gap-1">
+                            <i class="fa-solid fa-star"></i> 魔法秘訣：
+                        </p>
+                        <p class="font-medium">用來**說明一件事實、一個狀態或自己的想法**。語氣平平的，句尾必定要放<strong>「句號（。）」</strong>喔！</p>
+                    </div>
+                </div>
+
+                <!-- 2. 疑問句 (小兔跳跳) -->
+                <div class="bg-purple-50 border-4 border-purple-200 rounded-3xl p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="bg-purple-500 text-white font-extrabold text-xs px-3 py-1 rounded-full">2. 疑問句 (Question)</span>
+                            <span class="text-sm font-black text-purple-700">【提出一個問題】</span>
+                        </div>
+                        
+                        <!-- Mini Illustration -->
+                        <div class="w-24 h-24 mx-auto mb-4 bg-white rounded-full p-2 border-2 border-purple-100 flex items-center justify-center">
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <circle cx="50" cy="50" r="45" fill="#F3E8FF"/>
+                                <!-- Rabbit Ears -->
+                                <ellipse cx="38" cy="22" rx="6" ry="18" fill="#FFF" stroke="#E9D5FF" stroke-width="2"/>
+                                <ellipse cx="38" cy="22" rx="3" ry="12" fill="#FFC0CB"/>
+                                <ellipse cx="62" cy="22" rx="6" ry="18" fill="#FFF" stroke="#E9D5FF" stroke-width="2"/>
+                                <ellipse cx="62" cy="22" rx="3" ry="12" fill="#FFC0CB"/>
+                                <!-- Rabbit Head -->
+                                <circle cx="50" cy="58" r="24" fill="#FFF" stroke="#E9D5FF" stroke-width="1"/>
+                                <circle cx="43" cy="52" r="3" fill="#000"/><circle cx="57" cy="52" r="3" fill="#000"/>
+                                <polygon points="50,58 47,55 53,55" fill="#FFC0CB"/>
+                                <path d="M47 62Q50 65 53 62" stroke="#000" stroke-width="1.5" fill="none"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-xl font-black text-purple-900 text-center mb-3">好奇的小兔跳跳發問：</h3>
+                        <div class="bg-white p-4 rounded-2xl border border-purple-100 relative bubble-tail shadow-inner mb-6">
+                            <p class="text-lg font-extrabold text-center text-gray-800">「波波，你想和我一起去採蘑菇嗎？」</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl p-4 border border-purple-100 text-sm space-y-2 text-gray-700">
+                        <p class="font-bold text-purple-800 flex items-center gap-1">
+                            <i class="fa-solid fa-circle-question"></i> 魔法秘訣：
+                        </p>
+                        <p class="font-medium">心裏有**疑問、不確定或想詢問別人**時使用。常包含「嗎、呢、誰、為什麼、怎麼」，句尾要用<strong>「問號（？）」</strong>！</p>
+                    </div>
+                </div>
+
+                <!-- 3. 祈使句 (獅子校長) -->
+                <div class="bg-red-50 border-4 border-red-200 rounded-3xl p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="bg-red-500 text-white font-extrabold text-xs px-3 py-1 rounded-full">3. 祈使句 (Imperative)</span>
+                            <span class="text-sm font-black text-red-700">【發出指令或請求】</span>
+                        </div>
+                        
+                        <!-- Mini Illustration -->
+                        <div class="w-24 h-24 mx-auto mb-4 bg-white rounded-full p-2 border-2 border-red-100 flex items-center justify-center">
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <circle cx="50" cy="50" r="45" fill="#FEE2E2"/>
+                                <!-- Mane -->
+                                <circle cx="50" cy="52" r="32" fill="#D97706"/>
+                                <!-- Head -->
+                                <circle cx="50" cy="52" r="22" fill="#FBBF24"/>
+                                <!-- Ears -->
+                                <circle cx="34" cy="36" r="6" fill="#D97706"/><circle cx="66" cy="36" r="6" fill="#D97706"/>
+                                <circle cx="34" cy="36" r="3" fill="#FBBF24"/><circle cx="66" cy="36" r="3" fill="#FBBF24"/>
+                                <!-- Face -->
+                                <circle cx="43" cy="48" r="2.5" fill="#000"/><circle cx="57" cy="48" r="2.5" fill="#000"/>
+                                <polygon points="50,54 47,51 53,51" fill="#78350F"/>
+                                <path d="M46 58Q50 61 54 58" stroke="#78350F" stroke-width="1.5" fill="none"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-xl font-black text-red-900 text-center mb-3">溫柔有威嚴的獅子校長：</h3>
+                        <div class="bg-white p-4 rounded-2xl border border-red-100 relative bubble-tail shadow-inner mb-6">
+                            <p class="text-lg font-extrabold text-center text-gray-800">「請大家排好隊，安靜地走進教室。」</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl p-4 border border-red-100 text-sm space-y-2 text-gray-700">
+                        <p class="font-bold text-red-800 flex items-center gap-1">
+                            <i class="fa-solid fa-hand"></i> 魔法秘訣：
+                        </p>
+                        <p class="font-medium">用來**命令、請求、規勸或禁止**別人做某事。常含有「請、不要、快、吧」，句尾可以用<strong>「句號（。）」</strong>或<strong>「感嘆號（！）」</strong>。</p>
+                    </div>
+                </div>
+
+                <!-- 4. 感嘆句 (松鼠奇奇) -->
+                <div class="bg-orange-50 border-4 border-orange-200 rounded-3xl p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="bg-orange-500 text-white font-extrabold text-xs px-3 py-1 rounded-full">4. 感嘆句 (Exclamatory)</span>
+                            <span class="text-sm font-black text-orange-700">【抒發強烈情感】</span>
+                        </div>
+                        
+                        <!-- Mini Illustration -->
+                        <div class="w-24 h-24 mx-auto mb-4 bg-white rounded-full p-2 border-2 border-orange-100 flex items-center justify-center">
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <circle cx="50" cy="50" r="45" fill="#FFEDD5"/>
+                                <!-- Squirrel Ears -->
+                                <path d="M30 35 L40 15 L45 35 Z" fill="#D97706"/>
+                                <path d="M70 35 L60 15 L55 35 Z" fill="#D97706"/>
+                                <!-- Squirrel Head -->
+                                <ellipse cx="50" cy="55" rx="25" ry="22" fill="#F97316"/>
+                                <!-- Cheeks (big eyes) -->
+                                <circle cx="38" cy="48" r="6" fill="#fff"/>
+                                <circle cx="38" cy="48" r="3" fill="#000"/>
+                                <circle cx="62" cy="48" r="6" fill="#fff"/>
+                                <circle cx="62" cy="48" r="3" fill="#000"/>
+                                <!-- Nose -->
+                                <circle cx="50" cy="55" r="3" fill="#3E2723"/>
+                                <!-- Big surprised open mouth -->
+                                <circle cx="50" cy="65" r="5" fill="#991B1B"/>
+                            </svg>
+                        </div>
+
+                        <h3 class="text-xl font-black text-orange-900 text-center mb-3">驚喜的小松鼠奇奇大叫：</h3>
+                        <div class="bg-white p-4 rounded-2xl border border-orange-100 relative bubble-tail shadow-inner mb-6">
+                            <p class="text-lg font-extrabold text-center text-gray-800">「哇！這棵松樹上的松果好大啊！」</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl p-4 border border-orange-100 text-sm space-y-2 text-gray-700">
+                        <p class="font-bold text-orange-800 flex items-center gap-1">
+                            <i class="fa-solid fa-circle-exclamation"></i> 魔法秘訣：
+                        </p>
+                        <p class="font-medium">用來抒發**強烈的情感**（如驚訝、無比高興、生氣、悲傷）。常常會用「哇、太……了、多麼、啊」，句尾必須使用<strong>「感嘆號（！）」</strong>！</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 二、把字句與被字句區（帶有互動切換魔法） -->
+        <section id="special" class="space-y-8 scroll-mt-24">
+            <div class="text-center space-y-2">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-emerald-800 cartoon-font flex items-center justify-center gap-2">
+                    <span>🐝</span> 二、魔法變變變：把字句 ⇄ 被字句
+                </h2>
+                <p class="text-gray-600 font-bold">點選下面的按鈕，親眼看看主動與被動句子是怎麼「對調魔術」的！</p>
+            </div>
+
+            <!-- 魔法黑板 -->
+            <div class="bg-gradient-to-b from-emerald-800 to-emerald-900 rounded-3xl p-6 md:p-8 text-white border-8 border-amber-600 shadow-xl space-y-8">
+                
+                <!-- 頂部黑板標題 -->
+                <div class="flex items-center justify-between border-b-2 border-emerald-700 pb-4">
+                    <span class="text-sm font-black text-yellow-300"><i class="fa-solid fa-chalkboard-user"></i> 語文魔法演示黑板</span>
+                    <span class="text-xs bg-emerald-700 text-yellow-200 px-3 py-1 rounded-full font-bold">試試下方三個場景</span>
+                </div>
+
+                <!-- 動態展示卡片 -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 text-center text-lg font-bold">
+                        
+                        <!-- 執行主體 (誰) -->
+                        <div class="flex flex-col items-center bg-amber-400 text-amber-950 p-4 rounded-2xl w-36 shadow-md transition-all duration-500" id="actor-card">
+                            <span class="text-3xl mb-1" id="actor-emoji">🐻</span>
+                            <span id="actor-name" class="font-extrabold text-sm md:text-base">小熊波波</span>
+                        </div>
+
+                        <!-- 關鍵字 (把/被) -->
+                        <div class="bg-rose-500 text-white text-xl font-extrabold px-4 py-2 rounded-full shadow-lg border-2 border-white scale-110 min-w-[70px] text-center transition-all duration-300" id="magic-word">
+                            把
+                        </div>
+
+                        <!-- 接受客體 (什麼) -->
+                        <div class="flex flex-col items-center bg-cyan-400 text-cyan-950 p-4 rounded-2xl w-36 shadow-md transition-all duration-500" id="receiver-card">
+                            <span class="text-3xl mb-1" id="receiver-emoji">🍯</span>
+                            <span id="receiver-name" class="font-extrabold text-sm md:text-base">蜂蜜</span>
+                        </div>
+
+                        <!-- 動作與結果 -->
+                        <div class="bg-yellow-100 text-yellow-900 border-2 border-dashed border-yellow-400 p-4 rounded-2xl w-44 shadow-md text-sm md:text-base" id="action-card">
+                            <p class="font-extrabold" id="action-text">吃光了。</p>
+                        </div>
+                    </div>
+
+                    <!-- 整句拼接文字 -->
+                    <div class="mt-8 text-center bg-white/5 py-3 rounded-xl border border-white/10">
+                        <p class="text-sm text-yellow-200 font-bold mb-1">🔍 句子合併讀：</p>
+                        <p class="text-2xl font-black text-white cartoon-font tracking-wide" id="combined-sentence">
+                            小熊波波 <span class="text-rose-300">把</span> 蜂蜜 吃光了。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 交互切換控制區 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+                    <!-- 左：選擇場景 -->
+                    <div class="space-y-3">
+                        <p class="text-sm font-extrabold text-yellow-300"><i class="fa-solid fa-list-check"></i> 第一步：選擇魔法場景</p>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="changeScene('bear')" id="btn-scene-bear" class="bg-white/20 hover:bg-white/30 text-white font-extrabold p-2.5 rounded-xl text-xs transition-all border-2 border-yellow-300">
+                                🐻 偷吃蜂蜜
+                            </button>
+                            <button onclick="changeScene('squirrel')" id="btn-scene-squirrel" class="bg-white/10 hover:bg-white/20 text-white font-extrabold p-2.5 rounded-xl text-xs transition-all border border-white/20">
+                                🐿️ 藏好松果
+                            </button>
+                            <button onclick="changeScene('wind')" id="btn-scene-wind" class="bg-white/10 hover:bg-white/20 text-white font-extrabold p-2.5 rounded-xl text-xs transition-all border border-white/20">
+                                🍃 吹落樹葉
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 右：切換句式 -->
+                    <div class="space-y-3">
+                        <p class="text-sm font-extrabold text-yellow-300"><i class="fa-solid fa-wand-magic"></i> 第二步：施展句式對調</p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="toggleToBa()" id="btn-mode-ba" class="bg-yellow-400 hover:bg-yellow-500 text-amber-950 font-black py-3 rounded-xl text-sm transition-all shadow-md">
+                                🌟 變身【把】字句
+                            </button>
+                            <button onclick="toggleToBei()" id="btn-mode-bei" class="bg-white/10 hover:bg-white/20 text-white font-black py-3 rounded-xl text-sm transition-all border border-white/20">
+                                🌟 變身【被】字句
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 語法圖解卡片 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm text-emerald-100 bg-emerald-950/40 p-4 rounded-2xl border border-emerald-700">
+                    <div class="space-y-1">
+                        <p class="font-bold text-yellow-300">💡 「把」字句結構口訣：</p>
+                        <p><strong>【誰】</strong>主動動手 ➔ <strong>「把」</strong> ➔ <strong>【那樣東西】</strong> ➔ 怎麼樣處理掉！</p>
+                    </div>
+                    <div class="space-y-1 border-t border-emerald-800 md:border-t-0 md:border-l md:pl-4">
+                        <p class="font-bold text-yellow-300">💡 「被」字句結構口訣：</p>
+                        <p>受影響的<strong>【東西/人】</strong> ➔ <strong>「被」</strong> ➔ <strong>【誰】</strong> ➔ 做出了甚麼結果！</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 三、複句遊樂園 -->
+        <section id="complex" class="space-y-8 scroll-mt-24">
+            <div class="text-center space-y-2">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-sky-800 cartoon-font flex items-center justify-center gap-2">
+                    <span>🌲</span> 三、複句遊樂園（句子手拉手）
+                </h2>
+                <p class="text-gray-600 font-bold">當多個單簡單句子被「關聯詞」拉起來，就成了神奇的複句！</p>
+            </div>
+
+            <!-- 三座大樓 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- 因果複句 -->
+                <div class="bg-amber-50 border-4 border-amber-200 rounded-3xl p-6 shadow-md hover:scale-[1.02] transition-transform duration-300 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="w-16 h-16 bg-amber-400 rounded-2xl flex items-center justify-center text-4xl shadow-md">
+                            🌧️
+                        </div>
+                        <h3 class="text-2xl font-black text-amber-900 cartoon-font">1. 因果複句</h3>
+                        <p class="text-xs font-bold text-amber-800 bg-amber-100/60 py-1 px-3 rounded-full inline-block">前因後果拉拉手</p>
+                        <p class="text-gray-700 text-sm leading-relaxed">
+                            前半句交代<strong>原因</strong>，後半句說明產生的<strong>結果</strong>。
+                        </p>
+                        <div class="p-3.5 bg-white rounded-2xl border border-amber-200 shadow-inner">
+                            <p class="text-sm font-extrabold text-gray-800">
+                                「<span class="text-amber-600 font-black">因為</span>天空突然下起大雨，<span class="text-amber-600 font-black">所以</span>森林派對改在山洞舉行。」
+                            </p>
+                        </div>
+                    </div>
+                    <div class="bg-amber-100/60 p-3 rounded-xl text-xs text-amber-900 font-bold space-y-1">
+                        <span class="text-amber-800"><i class="fa-solid fa-key"></i> 魔法關聯詞：</span>
+                        <p>因為……所以…… / 由於……因此……</p>
+                    </div>
+                </div>
+
+                <!-- 轉折複句 -->
+                <div class="bg-red-50 border-4 border-red-200 rounded-3xl p-6 shadow-md hover:scale-[1.02] transition-transform duration-300 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="w-16 h-16 bg-red-400 rounded-2xl flex items-center justify-center text-4xl shadow-md">
+                            🐢
+                        </div>
+                        <h3 class="text-2xl font-black text-red-900 cartoon-font">2. 轉折複句</h3>
+                        <p class="text-xs font-bold text-red-800 bg-red-100/60 py-1 px-3 rounded-full inline-block">意思突然大轉彎</p>
+                        <p class="text-gray-700 text-sm leading-relaxed">
+                            後半句的意思**不是**順著前半句發展，而是來個意想不到的**轉折**。
+                        </p>
+                        <div class="p-3.5 bg-white rounded-2xl border border-red-200 shadow-inner">
+                            <p class="text-sm font-extrabold text-gray-800">
+                                「<span class="text-red-600 font-black">雖然</span>小烏龜爬得很慢，<span class="text-red-600 font-black">但是</span>牠堅持走到了終點。」
+                            </p>
+                        </div>
+                    </div>
+                    <div class="bg-red-100/60 p-3 rounded-xl text-xs text-red-900 font-bold space-y-1">
+                        <span class="text-red-800"><i class="fa-solid fa-key"></i> 魔法關聯詞：</span>
+                        <p>雖然……但是…… / 儘管……可是……</p>
+                    </div>
+                </div>
+
+                <!-- 假設複句 -->
+                <div class="bg-indigo-50 border-4 border-indigo-200 rounded-3xl p-6 shadow-md hover:scale-[1.02] transition-transform duration-300 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="w-16 h-16 bg-indigo-400 rounded-2xl flex items-center justify-center text-4xl shadow-md">
+                            ☀️
+                        </div>
+                        <h3 class="text-2xl font-black text-indigo-900 cartoon-font">3. 假設複句</h3>
+                        <p class="text-xs font-bold text-indigo-800 bg-indigo-100/60 py-1 px-3 rounded-full inline-block">如果這樣就那樣</p>
+                        <p class="text-gray-700 text-sm leading-relaxed">
+                            前半句提出一個<strong>假設</strong>，後半句說明在這種假設下產生的<strong>結果</strong>。
+                        </p>
+                        <div class="p-3.5 bg-white rounded-2xl border border-indigo-200 shadow-inner">
+                            <p class="text-sm font-extrabold text-gray-800">
+                                「<span class="text-indigo-600 font-black">如果</span>明天天氣晴朗，我們<span class="text-indigo-600 font-black">就</span>一起去放風箏。」
+                            </p>
+                        </div>
+                    </div>
+                    <div class="bg-indigo-100/60 p-3 rounded-xl text-xs text-indigo-900 font-bold space-y-1">
+                        <span class="text-indigo-800"><i class="fa-solid fa-key"></i> 魔法關聯詞：</span>
+                        <p>如果……就…… / 要是……就……</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 五、互動冒險挑戰 (遊戲/測驗) -->
+        <section id="quiz-section" class="space-y-6 scroll-mt-24">
+            <div class="border-b-4 border-emerald-400 pb-2 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h2 class="text-3xl font-extrabold text-emerald-800 cartoon-font flex items-center gap-2">
+                        <span>🎮</span> 四、森林句式大挑戰
+                    </h2>
+                    <p class="text-gray-600 text-sm font-bold">答對問題，獲得森林榮譽勳章！</p>
+                </div>
+                <!-- 得分板 -->
+                <div class="bg-emerald-100 text-emerald-800 font-black px-5 py-2.5 rounded-full border-2 border-emerald-300 flex items-center gap-2 self-end shadow-sm">
+                    <span class="text-xl">🏆</span>
+                    <span>目前得分:</span>
+                    <span id="score" class="text-2xl text-emerald-600">0</span>
+                    <span>/ 60</span>
+                </div>
+            </div>
+
+            <!-- 測驗大卡片 -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 border-4 border-emerald-300 shadow-xl relative overflow-hidden">
+                
+                <!-- 背景微風裝飾 -->
+                <div class="absolute -right-8 -bottom-8 w-32 h-32 text-emerald-100 opacity-20 pointer-events-none">
+                    <svg viewBox="0 0 100 100" class="w-full h-full fill-current">
+                        <path d="M10,50 Q30,20 50,50 T90,50" stroke="currentColor" stroke-width="10" fill="none"/>
+                    </svg>
+                </div>
+
+                <!-- 1. 開始畫面 -->
+                <div id="quiz-start" class="text-center py-10 space-y-6">
+                    <div class="w-28 h-28 mx-auto bg-emerald-50 rounded-full flex items-center justify-center shadow-inner">
+                        <span class="text-6xl animate-bounce">🎒</span>
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-black text-emerald-950 cartoon-font">準備好接受小熊波波的考驗了嗎？</h3>
+                    <p class="text-gray-600 max-w-md mx-auto font-medium text-sm md:text-base">
+                        一共 6 關！包含四大句式判斷、把被字句互換和複句大比拼。每關 10 分，全部答對就能獲得傳說中的【森林句式大師】稱號喔！
+                    </p>
+                    <button onclick="startQuiz()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-black text-lg py-3 px-10 rounded-full shadow-lg transform hover:scale-105 transition-all duration-300">
+                        立刻開始森林大冒險！
+                    </button>
+                </div>
+
+                <!-- 2. 題目展示區 -->
+                <div id="quiz-box" class="hidden space-y-6">
+                    <!-- 進度條 -->
+                    <div class="w-full bg-gray-100 h-4 rounded-full overflow-hidden border border-gray-200">
+                        <div id="quiz-progress" class="bg-gradient-to-r from-emerald-400 to-emerald-500 h-full transition-all duration-300" style="width: 16.6%"></div>
+                    </div>
+                    <div class="flex justify-between items-center text-sm font-black text-emerald-800">
+                        <span id="question-num"><i class="fa-solid fa-gamepad"></i> 第 1 / 6 關</span>
+                        <span class="bg-emerald-100 px-3 py-1 rounded-full"><i class="fa-solid fa-award"></i> 每題 10 分</span>
+                    </div>
+
+                    <!-- 題目內容 -->
+                    <div class="bg-gradient-to-r from-emerald-50 to-teal-50 p-6 rounded-2xl border-2 border-emerald-100 shadow-inner">
+                        <p id="question-text" class="text-lg md:text-xl font-extrabold text-gray-800 leading-relaxed"></p>
+                    </div>
+
+                    <!-- 選項按鈕區 -->
+                    <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- 選項會在這裡動態渲染 -->
+                    </div>
+
+                    <!-- 回饋訊息 (答對/答錯) -->
+                    <div id="feedback-box" class="hidden p-5 rounded-2xl text-center font-bold text-lg animate-fade-in space-y-3">
+                        <p id="feedback-text"></p>
+                        <button onclick="nextQuestion()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2.5 px-8 rounded-full text-sm transition-all shadow-md">
+                            前往下一關 <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. 結算畫面 -->
+                <div id="quiz-result" class="hidden text-center py-10 space-y-6">
+                    <!-- Dynamic Award Stamp -->
+                    <div id="result-stamp" class="w-32 h-32 mx-auto rounded-full bg-yellow-100 border-4 border-yellow-400 flex items-center justify-center text-6xl shadow-md">
+                        🏆
+                    </div>
+                    <h3 class="text-3xl font-black text-emerald-950 cartoon-font" id="result-title">冒險旅程結束！</h3>
+                    <div class="space-y-1">
+                        <p class="text-xl font-bold text-gray-700">你的最終得分是：</p>
+                        <p class="text-5xl font-black text-emerald-600" id="final-score">0 <span class="text-xl font-bold text-gray-500">分</span></p>
+                    </div>
+                    <p id="result-comment" class="text-gray-600 max-w-md mx-auto font-semibold leading-relaxed"></p>
+                    
+                    <div class="flex flex-wrap justify-center gap-4 pt-4">
+                        <button onclick="resetQuiz()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-black py-3 px-8 rounded-full transition-all shadow-md transform hover:scale-105 duration-200">
+                            重新挑戰 🔄
+                        </button>
+                        <button onclick="scrollToSection('basic')" class="bg-amber-500 hover:bg-amber-600 text-white font-black py-3 px-8 rounded-full transition-all shadow-md transform hover:scale-105 duration-200">
+                            複習句式 📖
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 底部資訊欄 -->
+    <footer class="bg-amber-950 text-amber-100 py-10 px-4 mt-20 text-center border-t-8 border-yellow-400">
+        <div class="max-w-5xl mx-auto space-y-4">
+            <!-- Footer Mascot (SVG) -->
+            <div class="w-16 h-16 mx-auto bg-amber-900 rounded-full p-2 flex items-center justify-center">
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                    <circle cx="50" cy="50" r="40" fill="#FFE4B5"/>
+                    <circle cx="35" cy="45" r="4" fill="#000"/><circle cx="65" cy="45" r="4" fill="#000"/>
+                    <ellipse cx="50" cy="60" rx="10" ry="7" fill="#8B4513"/>
+                </svg>
+            </div>
+            <p class="cartoon-font text-xl text-yellow-300">🐾 感謝你參與今天的森林句式大冒險 🐾</p>
+            <p class="text-xs opacity-75 font-medium">本互動網頁專為小學語文基礎（句式）設計。希望小動物們能讓學習變得更快樂！</p>
+            <div class="text-xs opacity-50 font-bold">©️ 2026 森林語言魔法學校 · 課堂互動教材</div>
+        </div>
+    </footer>
+
+    <!-- Web Audio API Sound Synthesizer & Dynamic Javascript Logic -->
+    <script>
+        // --- Web Audio API 音效生成器 (無需依賴外部音頻文件) ---
+        let audioCtx = null;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            try {
+                initAudio();
+                if (!audioCtx) return;
+
+                if (type === 'correct') {
+                    // Bubble Pop sound
+                    let osc = audioCtx.createOscillator();
+                    let gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.15);
+
+                    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.15);
+
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.15);
+                } else if (type === 'wrong') {
+                    // Soft Buzzer/Boing sound
+                    let osc = audioCtx.createOscillator();
+                    let gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(100, audioCtx.currentTime + 0.25);
+
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.25);
+
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.25);
+                } else if (type === 'magic') {
+                    // Magic sparkles sound
+                    let now = audioCtx.currentTime;
+                    for (let i = 0; i < 3; i++) {
+                        let osc = audioCtx.createOscillator();
+                        let gain = audioCtx.createGain();
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(600 + (i * 200), now + (i * 0.05));
+                        gain.gain.setValueAtTime(0.1, now + (i * 0.05));
+                        gain.gain.linearRampToValueAtTime(0, now + (i * 0.05) + 0.1);
+                        osc.start(now + (i * 0.05));
+                        osc.stop(now + (i * 0.05) + 0.1);
+                    }
+                }
+            } catch (err) {
+                console.log("Audio failed to play (user gesture required):", err);
+            }
+        }
+
+
+        // --- 二、把字句被字句互換魔法數據與邏輯 ---
+        const sceneData = {
+            bear: {
+                actor: "小熊波波",
+                actorEmoji: "🐻",
+                receiver: "甜蜂蜜",
+                receiverEmoji: "🍯",
+                action: "吃光了。"
+            },
+            squirrel: {
+                actor: "小松鼠",
+                actorEmoji: "🐿️",
+                receiver: "大松果",
+                receiverEmoji: "🌰",
+                action: "藏在樹洞裏。"
+            },
+            wind: {
+                actor: "頑皮的風",
+                actorEmoji: "🍃",
+                receiver: "金黃樹葉",
+                receiverEmoji: "🍁",
+                action: "吹落了。"
+            }
+        };
+
+        let currentScene = "bear";
+        let currentMode = "ba"; // "ba" or "bei"
+
+        function changeScene(sceneKey) {
+            playSound('magic');
+            currentScene = sceneKey;
+            
+            // 更新按鈕樣式
+            const scenes = ['bear', 'squirrel', 'wind'];
+            scenes.forEach(s => {
+                const btn = document.getElementById(`btn-scene-${s}`);
+                if (s === sceneKey) {
+                    btn.className = "bg-white/20 hover:bg-white/30 text-white font-extrabold p-2.5 rounded-xl text-xs transition-all border-2 border-yellow-300 scale-105";
+                } else {
+                    btn.className = "bg-white/10 hover:bg-white/20 text-white font-extrabold p-2.5 rounded-xl text-xs transition-all border border-white/20 opacity-70";
+                }
+            });
+
+            updateMagicBlackboard();
+        }
+
+        function toggleToBa() {
+            playSound('magic');
+            currentMode = "ba";
+            document.getElementById('btn-mode-ba').className = "bg-yellow-400 hover:bg-yellow-500 text-amber-950 font-black py-3 rounded-xl text-sm transition-all shadow-md border-2 border-white scale-105";
+            document.getElementById('btn-mode-bei').className = "bg-white/10 hover:bg-white/20 text-white font-black py-3 rounded-xl text-sm transition-all border border-white/20 opacity-75";
+            updateMagicBlackboard();
+        }
+
+        function toggleToBei() {
+            playSound('magic');
+            currentMode = "bei";
+            document.getElementById('btn-mode-bei').className = "bg-cyan-400 hover:bg-cyan-500 text-cyan-950 font-black py-3 rounded-xl text-sm transition-all shadow-md border-2 border-white scale-105";
+            document.getElementById('btn-mode-ba').className = "bg-white/10 hover:bg-white/20 text-white font-black py-3 rounded-xl text-sm transition-all border border-white/20 opacity-75";
+            updateMagicBlackboard();
+        }
+
+        function updateMagicBlackboard() {
+            const data = sceneData[currentScene];
+            const actorCard = document.getElementById('actor-card');
+            const receiverCard = document.getElementById('receiver-card');
+            const magicWord = document.getElementById('magic-word');
+            const actionText = document.getElementById('action-text');
+            const combinedText = document.getElementById('combined-sentence');
+
+            if (currentMode === "ba") {
+                // 把字句：[Actor] [把] [Receiver] [Action]
+                document.getElementById('actor-emoji').innerText = data.actorEmoji;
+                document.getElementById('actor-name').innerText = data.actor;
+                
+                magicWord.innerText = "把";
+                magicWord.className = "bg-amber-400 text-amber-950 text-xl font-extrabold px-4 py-2 rounded-full shadow-lg border-2 border-white scale-110 min-w-[70px] text-center transition-all duration-300";
+
+                document.getElementById('receiver-emoji').innerText = data.receiverEmoji;
+                document.getElementById('receiver-name').innerText = data.receiver;
+
+                actionText.innerText = data.action;
+
+                // 拼合文字
+                combinedText.innerHTML = `${data.actor} <span class="bg-amber-400 text-amber-950 px-2 py-0.5 rounded">把</span> ${data.receiver} ${data.action}`;
+
+                // 卡片順序視覺對調
+                actorCard.style.order = "1";
+                magicWord.style.order = "2";
+                receiverCard.style.order = "3";
+                document.getElementById('action-card').style.order = "4";
+
+            } else {
+                // 被字句：[Receiver] [被] [Actor] [Action]
+                document.getElementById('actor-emoji').innerText = data.actorEmoji;
+                document.getElementById('actor-name').innerText = data.actor;
+                
+                magicWord.innerText = "被";
+                magicWord.className = "bg-indigo-500 text-white text-xl font-extrabold px-4 py-2 rounded-full shadow-lg border-2 border-white scale-110 min-w-[70px] text-center transition-all duration-300";
+
+                document.getElementById('receiver-emoji').innerText = data.receiverEmoji;
+                document.getElementById('receiver-name').innerText = data.receiver;
+
+                actionText.innerText = data.action;
+
+                // 拼合文字
+                combinedText.innerHTML = `${data.receiver} <span class="bg-indigo-500 text-white px-2 py-0.5 rounded">被</span> ${data.actor} ${data.action}`;
+
+                // 被字句將 receiver 放在最前面
+                receiverCard.style.order = "1";
+                magicWord.style.order = "2";
+                actorCard.style.order = "3";
+                document.getElementById('action-card').style.order = "4";
+            }
+        }
+
+
+        // --- 四、互動冒險挑戰（趣味測驗邏輯） ---
+        const quizData = [
+            {
+                question: "🐻 小熊波波說：『今天天氣好晴朗，我和朋友們一起在森林裏野餐。』請問這是什麼句式？",
+                options: [
+                    { text: "陳述句", isCorrect: true },
+                    { text: "疑問句", isCorrect: false },
+                    { text: "祈使句", isCorrect: false },
+                    { text: "感嘆句", isCorrect: false }
+                ],
+                explanation: "沒錯！這是一句語氣平穩、向大家說明一件事實的「陳述句」，句尾使用句號。"
+            },
+            {
+                question: "🐰 小兔子跳跳驚呼：『哇！這片草地上的花朵多麼美麗啊！』請問這是什麼句式？",
+                options: [
+                    { text: "陳述句", isCorrect: false },
+                    { text: "疑問句", isCorrect: false },
+                    { text: "祈使句", isCorrect: false },
+                    { text: "感嘆句", isCorrect: true }
+                ],
+                explanation: "答對了！這句話帶有「哇、多麼……啊」，並抒發了強烈的高興之情，是「感嘆句」。"
+            },
+            {
+                question: "🦁 獅子校長發佈命令：『請大家安靜下來，準備開始上課！』這又是哪種句式呢？",
+                options: [
+                    { text: "疑問句", isCorrect: false },
+                    { text: "祈使句", isCorrect: true },
+                    { text: "陳述句", isCorrect: false },
+                    { text: "感嘆句", isCorrect: false }
+                ],
+                explanation: "太棒了！有「請」和要求動作指令，這是一句「祈使句」。"
+            },
+            {
+                question: "🐝 『小蜜蜂 採摘了 花蜜。』請幫忙寫成正確的『把』字句：",
+                options: [
+                    { text: "花蜜把小蜜蜂採摘了。", isCorrect: false },
+                    { text: "小蜜蜂把花蜜採摘了。", isCorrect: true },
+                    { text: "花蜜被小蜜蜂採摘了。", isCorrect: false },
+                    { text: "小蜜蜂被花蜜採摘了。", isCorrect: false }
+                ],
+                explanation: "正確！【小蜜蜂】是主動者，【花蜜】是被影響的事物。拼合後即為『小蜜蜂把花蜜採摘了。』"
+            },
+            {
+                question: "🐿️ 小松鼠奇奇在樹洞前發現：『大松果被誰拿走了呢？』請問這句話有甚麼特色？",
+                options: [
+                    { text: "它是被字句，同時也是疑問句", isCorrect: true },
+                    { text: "它是把字句，同時也是疑問句", isCorrect: false },
+                    { text: "它是被字句，同時也是陳述句", isCorrect: false },
+                    { text: "它是把字句，同時也是祈使句", isCorrect: false }
+                ],
+                explanation: "太厲害了！句子裡有「被」代表被動，同時有問號「呢？」代表發問，兩者結合！"
+            },
+            {
+                question: "🌲 語文大挑戰：『雖然今天下起大雨，但是動物們依然在樹下唱歌。』這句包含了轉折關係，是什麼複句？",
+                options: [
+                    { text: "因果複句", isCorrect: false },
+                    { text: "轉折複句", isCorrect: true },
+                    { text: "假設複句", isCorrect: false }
+                ],
+                explanation: "沒錯！用關聯詞「雖然……但是……」連接，意思有轉折，所以是「轉折複句」。"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let hasAnswered = false;
+
+        function startQuiz() {
+            initAudio(); // 初始化音訊環境
+            document.getElementById('quiz-start').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-box').classList.remove('hidden');
+            currentQuestionIndex = 0;
+            score = 0;
+            document.getElementById('score').innerText = score;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            hasAnswered = false;
+            document.getElementById('feedback-box').classList.add('hidden');
+            
+            const currentQuestion = quizData[currentQuestionIndex];
+            
+            // 更新進度條
+            const progressPercent = ((currentQuestionIndex + 1) / quizData.length) * 100;
+            document.getElementById('quiz-progress').style.width = `${progressPercent}%`;
+            document.getElementById('question-num').innerHTML = `<i class="fa-solid fa-gamepad"></i> 第 ${currentQuestionIndex + 1} / ${quizData.length} 關`;
+            
+            // 更新題目文字
+            document.getElementById('question-text').innerText = currentQuestion.question;
+            
+            // 渲染選項
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            currentQuestion.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = "w-full bg-white hover:bg-emerald-50 text-left text-gray-800 font-bold py-3.5 px-5 border-2 border-gray-200 rounded-2xl transition-all shadow-sm flex items-center justify-between";
+                button.innerHTML = `
+                    <span>${index + 1}. ${option.text}</span>
+                    <i class="fa-regular fa-circle text-gray-300"></i>
+                `;
+                button.onclick = () => selectOption(button, option.isCorrect);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function selectOption(selectedButton, isCorrect) {
+            if (hasAnswered) return;
+            hasAnswered = true;
+
+            const buttons = document.getElementById('options-container').getElementsByTagName('button');
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackText = document.getElementById('feedback-text');
+            const currentQuestion = quizData[currentQuestionIndex];
+
+            // 鎖定所有按鈕
+            for (let btn of buttons) {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-emerald-50');
+            }
+
+            if (isCorrect) {
+                playSound('correct');
+                selectedButton.className = "w-full bg-emerald-100 text-emerald-800 font-extrabold py-3.5 px-5 border-2 border-emerald-400 rounded-2xl flex items-center justify-between shadow-md";
+                selectedButton.innerHTML = selectedButton.innerHTML.replace('fa-regular fa-circle', 'fa-solid fa-circle-check text-emerald-500');
+                score += 10;
+                document.getElementById('score').innerText = score;
+                
+                feedbackBox.className = "p-4 rounded-2xl text-center font-bold text-base bg-emerald-50 text-emerald-800 border border-emerald-200 animate-pulse";
+                feedbackText.innerHTML = `🎉 太棒了！順利過關！<br><span class="text-xs font-semibold text-gray-600 block mt-1">${currentQuestion.explanation}</span>`;
+            } else {
+                playSound('wrong');
+                selectedButton.className = "w-full bg-red-100 text-red-800 font-extrabold py-3.5 px-5 border-2 border-red-400 rounded-2xl flex items-center justify-between shadow-md";
+                selectedButton.innerHTML = selectedButton.innerHTML.replace('fa-regular fa-circle', 'fa-solid fa-circle-xmark text-red-500');
+                
+                // 明確顯示正確答案
+                for (let i = 0; i < currentQuestion.options.length; i++) {
+                    if (currentQuestion.options[i].isCorrect) {
+                        buttons[i].className = "w-full bg-emerald-50 text-emerald-700 font-extrabold py-3.5 px-5 border-2 border-emerald-300 rounded-2xl flex items-center justify-between shadow";
+                        buttons[i].innerHTML = buttons[i].innerHTML.replace('fa-regular fa-circle', 'fa-solid fa-circle-check text-emerald-400');
+                    }
+                }
+
+                feedbackBox.className = "p-4 rounded-2xl text-center font-bold text-base bg-red-50 text-red-800 border border-red-200";
+                feedbackText.innerHTML = `💪 哎呀！這題有點可惜！下一題加油！<br><span class="text-xs font-semibold text-gray-600 block mt-1">${currentQuestion.explanation}</span>`;
+            }
+
+            feedbackBox.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-box').classList.add('hidden');
+            const resultArea = document.getElementById('quiz-result');
+            resultArea.classList.remove('hidden');
+            
+            document.getElementById('final-score').innerText = score;
+            
+            const stamp = document.getElementById('result-stamp');
+            const titleEl = document.getElementById('result-title');
+            const commentEl = document.getElementById('result-comment');
+
+            if (score === 60) {
+                stamp.innerText = "👑";
+                stamp.className = "w-32 h-32 mx-auto rounded-full bg-yellow-100 border-4 border-yellow-400 flex items-center justify-center text-6xl shadow-lg animate-bounce";
+                titleEl.innerText = "超厲害！獲得【森林句式大師】勳章！";
+                commentEl.innerText = "你完全掌握了所有的基本句式、把被句和複句，是森林裡最聰明的語文小魔法師！";
+            } else if (score >= 40) {
+                stamp.innerText = "🏅";
+                stamp.className = "w-32 h-32 mx-auto rounded-full bg-slate-100 border-4 border-slate-300 flex items-center justify-center text-6xl shadow-md";
+                titleEl.innerText = "做得好！獲得【句式大師學徒】勳章！";
+                commentEl.innerText = "你對大部分的句型都很了解囉！只要稍微再看一次把被字句互換演示，就能衝刺滿分了！";
+            } else {
+                stamp.innerText = "🌱";
+                stamp.className = "w-32 h-32 mx-auto rounded-full bg-emerald-50 border-4 border-emerald-300 flex items-center justify-center text-6xl shadow-sm";
+                titleEl.innerText = "加油！獲得【萌芽小種子】勳章！";
+                commentEl.innerText = "沒關係，學習就像種樹！多和小熊波波及其他小動物多對話、多看幾次教學卡片，下次一定會拿高分！";
+            }
+        }
+
+        function resetQuiz() {
+            startQuiz();
+        }
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // 頁面加載完成時先初始化一次把/被字句黑板
+        window.onload = function() {
+            updateMagicBlackboard();
+        };
+    </script>
+</body>
+</html>
+
+```
